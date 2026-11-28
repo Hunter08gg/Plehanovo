@@ -1,0 +1,37 @@
+#include <iostream>
+#include <vector>
+
+using Matrix = std::vector<std::vector<int>>;
+
+void print_matrix(const Matrix& matrix) {
+	for (size_t i = 0; i < matrix.size(); i++) {
+		for (size_t j = 0; j < matrix[i].size(); j++) {
+			std::cout << matrix[i][j] << " ";
+		}
+		std::cout << "\n";
+	}
+}
+
+int sum_matrix(const Matrix& matrix) {
+	int sum = 0;
+
+	for (size_t i = 0; i < matrix.size(); i++) {
+		sum += matrix[i][i];
+	}
+	return sum;
+
+}
+
+
+int main() {
+	Matrix matrix = {
+		{1, 2, 3},
+		{4, 5, 6},
+		{7, 8, 9}
+	};
+
+	print_matrix(matrix);
+
+	std::cout << "\n" << sum_matrix(matrix);
+	return 0; 
+}
