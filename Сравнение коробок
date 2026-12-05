@@ -1,0 +1,23 @@
+#include <iostream>
+#include <vector>
+
+struct Box {
+    double length = 0;
+    double width = 0;
+    double height = 0;
+
+    double get_volume() const;
+    bool operator < (const Box& rhs) const { return get_volume() < rhs.get_volume(); }
+};
+
+
+int main() {
+    Box box1 = { 5, 4, 3 }, box2 = { 6, 4, 3 };
+    std::cout << (box1, box2);
+}
+
+double Box::get_volume() const {
+    return length * width * height;
+}
+
+
