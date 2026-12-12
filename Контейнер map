@@ -1,0 +1,29 @@
+#include <iostream>
+#include <map>
+#include <vector>
+#include <string>
+using namespace std;
+
+int main() {
+    map<string, vector<int>> database;
+
+    database["Иван"] = { 5, 4, 5, 5 };
+    database["Мария"] = { 4, 3, 4, 5 };
+    database["Алексей"] = { 5, 5, 5, 5 };
+    database.insert({ "Ольга", {4, 4, 4, 4} });
+
+    cout << "=== БАЗА СТУДЕНТОВ ===" << endl;
+
+    for (const auto& student : database) {
+        cout << "Студент: " << student.first << endl;
+        cout << "Оценки: ";
+
+        for (int grade : student.second) {
+            cout << grade << " ";
+        }
+        cout << endl << "--------------------" << endl;
+    }
+
+    return 0;
+
+}
