@@ -1,0 +1,46 @@
+#include <iostream>
+#include <map>
+#include <vector>
+#include <chrono>
+#include <windows.h>
+using namespace std;
+
+vector<int> getDivisors(int n, map<int, vector<int>>& cache) {
+    if (cache.count(n)) {
+        auto t1 = chrono::high_resolution_clock::now();
+        auto result = cache[n];
+        auto t2 = chrono::high_resolution_clock::now();
+        auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+        cout << "[Из памяти] Время: " << us << " мкс" << endl;
+        return result;
+    }
+
+    auto t1 = chrono::high_resolution_clock::now();
+
+    vector<int> divs;
+    for (int i = 1; i < n; i++) {
+        if (n % i == 0) divs.push_back(i);
+    }
+
+    auto t2 = chrono::high_resolution_clock::now();
+    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+
+    cache[n] = divs;
+    cout << "[Посчитано] Время: " << us << " мкс" << endl;
+    return divs;
+}
+
+int main() {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+
+    map<int, vector<int>> cache; 
+
+    for (int x : {10, 10, 60, 97, 97}) {
+        cout << "Делители " << x << ": ";
+        for (int d : getDivisors(x, cache)) cout << d << " ";
+        cout << endl;
+    }
+
+    return 0;
+}
